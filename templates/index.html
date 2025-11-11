@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Data Visualization Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Dynamic Data Visualization Dashboard</h1>
+            <p>Upload your data and create beautiful visualizations instantly</p>
+        </header>
+
+        <!-- File Upload Section -->
+        <section class="upload-section" id="uploadSection">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-content">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h3>Drag & Drop your file here</h3>
+                    <p>or <span class="browse-link" id="browseLink">browse</span> to upload</p>
+                    <p class="file-types">Supports: .xlsx, .xls, .csv</p>
+                </div>
+                <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="display: none;">
+            </div>
+            <div class="upload-progress" id="uploadProgress" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p id="progressText">Uploading...</p>
+            </div>
+        </section>
+
+        <!-- Data Analysis Section -->
+        <section class="analysis-section" id="analysisSection" style="display: none;">
+            <div class="section-header">
+                <h2>📈 Data Analysis</h2>
+                <button class="btn-secondary" id="uploadNewBtn">Upload New File</button>
+            </div>
+            
+            <div class="analysis-grid">
+                <div class="analysis-card">
+                    <h3>Dataset Overview</h3>
+                    <div id="overviewContent"></div>
+                </div>
+                <div class="analysis-card">
+                    <h3>Column Information</h3>
+                    <div id="columnsContent"></div>
+                </div>
+                <div class="analysis-card">
+                    <h3>Missing Data</h3>
+                    <div id="missingContent"></div>
+                </div>
+            </div>
+
+            <div class="data-preview">
+                <h3>Data Preview</h3>
+                <div class="table-container" id="previewTable"></div>
+            </div>
+        </section>
+
+        <!-- Visualization Section -->
+        <section class="visualization-section" id="visualizationSection" style="display: none;">
+            <div class="section-header">
+                <h2>🎨 Create Visualizations</h2>
+            </div>
+
+            <div class="viz-controls">
+                <div class="control-group">
+                    <label for="columnSelect">Select Columns:</label>
+                    <select id="columnSelect" multiple>
+                        <!-- Options will be populated dynamically -->
+                    </select>
+                    <small>Hold Ctrl/Cmd to select multiple columns</small>
+                </div>
+
+                <div class="control-group">
+                    <label for="chartTypeSelect">Chart Type:</label>
+                    <select id="chartTypeSelect">
+                        <option value="auto">Auto (Recommended)</option>
+                        <option value="bar">Bar Chart</option>
+                        <option value="line">Line Chart</option>
+                        <option value="pie">Pie Chart</option>
+                        <option value="box">Box Plot</option>
+                        <option value="histogram">Histogram</option>
+                        <option value="scatter">Scatter Plot</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="chartTitle">Chart Title:</label>
+                    <input type="text" id="chartTitle" placeholder="Enter chart title">
+                </div>
+
+                <div class="control-group">
+                    <label for="xLabel">X-Axis Label:</label>
+                    <input type="text" id="xLabel" placeholder="Enter X-axis label">
+                </div>
+
+                <div class="control-group">
+                    <label for="yLabel">Y-Axis Label:</label>
+                    <input type="text" id="yLabel" placeholder="Enter Y-axis label">
+                </div>
+
+                <div class="control-group">
+                    <label for="colorPicker">Color:</label>
+                    <input type="color" id="colorPicker" value="#3498db">
+                </div>
+
+                <button class="btn-primary" id="generateChartBtn">Generate Chart</button>
+            </div>
+
+            <div class="chart-container" id="chartContainer">
+                <div class="chart-placeholder">
+                    <p>Select columns and click "Generate Chart" to create a visualization</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage" style="display: none;"></div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Developed by <strong>E Chaitanya (BCA)</strong></p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
+
